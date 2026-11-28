@@ -14,15 +14,7 @@
    "bold palsu" pada font dekoratif yang hanya punya satu ketebalan.
    Path url() dihitung dari berkas CSS ini (src/styles/ → ../../public/fonts/).
    ===================================================================== */
-@font-face {
-  font-family: "Bobaland";
-  src: local("Bobaland"),
-       url("../../public/fonts/Bobaland.woff2") format("woff2"),
-       url("../../public/fonts/Bobaland.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+
 
 :root {
   /* ===== PALET INTI ===== */
