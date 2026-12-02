@@ -9,7 +9,14 @@ import { addItem, bacaItem, getItems, getSubtotal, itemValid, renderCartItems, s
 import { showToast } from './toast.js';
 
 const PEMBAYARAN_BAWAAN = { dpPersen: 50, pelunasanHari: 'H-1' };
+const PROMO = { minBelanja: 500000, persen: 10, maksPotongan: 100000 };
 
+/** Potongan promo: 10% dari subtotal produk (min. belanja Rp 500.000, maks. Rp 100.000). */
+export function hitungPromo(subtotal) {
+  const s = Number.isFinite(Number(subtotal)) ? Number(subtotal) : 0;
+  if (s < PROMO.minBelanja) return 0;
+  return Math.min(Math.floor((s * PROMO.persen) / 100), PROMO.maksPotongan);
+}
 const PESAN_LUAR_RADIUS = `Maaf, lokasi Anda berada di luar jangkauan pengiriman reguler kami (maksimal ${MAX_RADIUS_KM} km). Silakan pilih 'Ambil di Toko' atau hubungi Admin via WhatsApp untuk pengiriman khusus.`;
 
 const hariIniISO = () => {
@@ -162,6 +169,8 @@ export function renderOrderSection(container, daftarProduk, pembayaran = PEMBAYA
 
         <div class="pay-summary" aria-live="polite">
           <div><span>Subtotal Produk</span><strong data-r="subtotal"></strong></div>
+                    <div id="baris-promo" hidden><span>🎁 Promo Diskon 10%</span><strong data-r="diskon"></strong></div>
+          <p class="muted" data-r="info-promo"></p>
           <div><span data-r="label-ongkir"></span><strong data-r="ongkir"></strong></div>
           <div class="pay-summary__total"><span>Grand Total</span><strong data-r="grand"></strong></div>
           <div class="pay-summary__now"><span data-r="label-sekarang"></span><strong data-r="sekarang"></strong></div>
@@ -254,12 +263,12 @@ export function renderOrderSection(container, daftarProduk, pembayaran = PEMBAYA
     const cash = !antar && form.bayar.value === 'cash';
     const skema = cash ? 'lunas' : state.skema; // Cash selalu bayar penuh di toko
     const siap = lokasi.status === 'ambil' || lokasi.status === 'ok';
-    const subtotal = getSubtotal();
-    const grandTotal = siap ? subtotal + lokasi.ongkir : null;
+        const subtotal = getSubtotal();
+    const diskon = hitungPromo(subtotal);
+    const grandTotal = siap ? subtotal - diskon + lokasi.ongkir : null;
     const tagihan = siap ? hitungTagihan(grandTotal, skema, bayar.dpPersen) : null;
-    return { antar, cabang, lokasi, cash, skema, siap, subtotal, grandTotal, tagihan };
+   return { antar, cabang, lokasi, cash, skema, siap, subtotal, diskon, grandTotal, tagihan };
   }
-
   const labelSkema = (p) => (p.skema === 'dp' ? `DP ${bayar.dpPersen}%` : 'Lunas 100%');
 
   /* ---------- Tampilan ---------- */
@@ -331,6 +340,12 @@ export function renderOrderSection(container, daftarProduk, pembayaran = PEMBAYA
 
     // Ringkasan biaya
     set('[data-r="subtotal"]', formatRupiah(p.subtotal));
+        tampil('#baris-promo', p.diskon > 0);
+    set('[data-r="diskon"]', `− ${formatRupiah(p.diskon)}`);
+    const kurangPromo = PROMO.minBelanja - p.subtotal;
+    set('[data-r="info-promo"]', p.subtotal > 0 && kurangPromo > 0
+      ? `🎁 Belanja ${formatRupiah(kurangPromo)} lagi untuk dapat diskon ${PROMO.persen}% (maks. ${formatRupiah(PROMO.maksPotongan)}).`
+      : '');
     set('[data-r="label-ongkir"]', `Ongkos Kirim (${p.lokasi.label})`);
     set('[data-r="ongkir"]', { ambil: formatRupiah(0), ok: formatRupiah(p.lokasi.ongkir ?? 0), luar: 'Konfirmasi Admin', belum: '—' }[p.lokasi.status]);
     set('[data-r="grand"]', p.siap ? formatRupiah(p.grandTotal) : (p.lokasi.status === 'luar' ? 'Menunggu ongkir' : '—'));
@@ -407,6 +422,7 @@ export function renderOrderSection(container, daftarProduk, pembayaran = PEMBAYA
       metodeBayar: p.siap ? labelMetode : `${labelMetode} (menunggu ongkir)`,
       skema: labelSkema(p),
       subtotal: p.subtotal,
+            diskon: p.diskon,
       grandTotal: p.grandTotal,
       bayarSekarang: p.tagihan ? p.tagihan.bayarSekarang : null,
       sisa: p.tagihan ? p.tagihan.sisa : null,
