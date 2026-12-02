@@ -5,6 +5,7 @@ import { escapeHTML, formatRupiah } from '../utils/format.js';
 import { cariProduk } from '../utils/search.js';
 import { renderProductCard, applyImageFallback, bindAddToCart } from '../components/product-card.js';
 import { initHeroSlider } from '../components/hero-slider.js';
+import { initAutumnParticles } from '../components/autumn-particles.js';
 
 const $ = (selector) => document.querySelector(selector);
 const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -196,6 +197,7 @@ function initTestimoni(daftar) {
    Inisialisasi
    ===================================================================== */
 async function init() {
+    initAutumnParticles();
   const [, katalog, testimoni] = await Promise.all([
     initLayout('beranda'), loadData('produk'), loadData('testimoni'),
   ]);
