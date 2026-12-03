@@ -481,3 +481,17 @@ a.pill:hover { background: var(--color-pink); }
   .promo__tag { justify-self: start; }
   .promo__actions { justify-content: flex-end; }
 }
+
+/* ===== GEO: teks statis ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.geo-answer { max-width: 70ch; margin: 0; line-height: 1.7; }
+.geo-table-wrap { overflow-x: auto; border-radius: 1rem; box-shadow: 0 4px 16px rgba(130,5,39,.12); }
+.geo-table { width: 100%; border-collapse: collapse; background: var(--color-cream); min-width: 520px; }
+.geo-table th, .geo-table td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--color-pink); }
+.geo-table thead th { background: var(--color-maroon); color: #fff; }
+.geo-table tbody th { color: var(--color-maroon); font-weight: 700; }
+.geo-table tbody tr:last-child th, .geo-table tbody tr:last-child td { border-bottom: 0; }
+.geo-faq { display: grid; gap: .6rem; }
+.geo-faq details { background: var(--color-cream); border-radius: .9rem; padding: .85rem 1.1rem; box-shadow: 0 2px 10px rgba(130,5,39,.08); }
+.geo-faq summary { cursor: pointer; font-weight: 700; color: var(--color-maroon); }
+.geo-faq p { margin: .6rem 0 0; line-height: 1.6; }

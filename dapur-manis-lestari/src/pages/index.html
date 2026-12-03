@@ -3,34 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dapur Manis Lestari — Kue & Bakery Madiun</title>
+  <title>Toko Kue &amp; Bakery Halal di Madiun Tanpa Pengawet - Dapur Manis Lestari</title>
+  <meta name="description" content="Dapur Manis Lestari: toko kue &amp; artisanal bakery halal di Madiun sejak 2018. Kue ulang tahun, wedding cake, nastar, hampers. 100% Halal LPPOM MUI, tanpa pengawet buatan. Pesan via WhatsApp.">
+  <link rel="canonical" href="https://dapurmanislestari.vercel.app/src/pages/index.html">
 
-  <!-- SEO: deskripsi yang muncul di hasil pencarian Google -->
-  <meta name="description" content="Toko kue & bakery di Madiun sejak 2018. Nastar, red velvet, wedding cake, hampers. 100% halal LPPOM MUI, tanpa pengawet. Pesan mudah via WhatsApp.">
-
-  <!-- Tampilan saat link dibagikan di WhatsApp / Instagram / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Dapur Manis Lestari — Kue & Bakery Madiun">
-  <meta property="og:description" content="Kue & bakery halal tanpa pengawet sejak 2018. Pesan via WhatsApp.">
+  <meta property="og:site_name" content="Dapur Manis Lestari">
+  <meta property="og:title" content="Toko Kue &amp; Bakery Halal di Madiun Tanpa Pengawet - Dapur Manis Lestari">
+  <meta property="og:description" content="Kue &amp; bakery halal tanpa pengawet buatan sejak 2018. Pesan via WhatsApp.">
   <meta property="og:locale" content="id_ID">
 
-  <!-- Data toko untuk Google Maps & AI -->
+  <!-- Data toko untuk Google & AI -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Bakery",
     "name": "Dapur Manis Lestari",
-    "description": "Toko kue dan bakery di Madiun sejak 2018, 100% halal LPPOM MUI dan tanpa pengawet buatan.",
+    "url": "https://dapurmanislestari.vercel.app/",
+    "sameAs": [
+      "https://www.instagram.com/dapurmanis_madiun",
+      "https://www.facebook.com/dapurmanislestari",
+      "https://www.tiktok.com/@dapurmanislestari"
+    ],
+    "description": "Toko kue dan artisanal bakery di Madiun, Jawa Timur, berdiri sejak 2018. 100% Halal LPPOM MUI dan tanpa pengawet buatan.",
     "foundingDate": "2018",
+    "slogan": "100% Halal LPPOM MUI, Tanpa Pengawet Buatan",
     "servesCuisine": "Kue dan Bakery",
     "telephone": "+62-858-7852-1677",
+    "priceRange": "Rp 32.000 - Rp 2.200.000",
+    "openingHours": "Mo-Su 08:00-21:00",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Jl. Pahlawan No. 42, Kartoharjo",
       "addressLocality": "Kota Madiun",
       "addressRegion": "Jawa Timur",
       "addressCountry": "ID"
-    }
+    },
+    "areaServed": ["Kota Madiun", "Jiwan", "Caruban", "Maospati", "Magetan"],
+    "knowsAbout": ["Kue ulang tahun", "Wedding cake", "Nastar", "Hampers", "Brownies"]
   }
   </script>
 
@@ -40,7 +50,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../styles/tokens.css?v=3">
   <link rel="stylesheet" href="../styles/global.css?v=3">
-  <link rel="stylesheet" href="../styles/components.css?v=4">
+  <link rel="stylesheet" href="../styles/components.css?v=5">
 </head>
 <body>
   <header class="site-header" id="app-header"></header>
@@ -66,7 +76,6 @@
       </div>
     </section>
 
-     
     <!-- 2. Pencarian cepat -->
     <section class="section container search-section" id="pencarian" aria-label="Pencarian kue">
       <form class="search-box" id="search-form" role="search" autocomplete="off">
@@ -84,7 +93,23 @@
       <div class="pills search-chips" id="search-chips" aria-label="Pencarian populer"></div>
     </section>
 
-    <!-- 3. Katalog unggulan (preview) -->
+    <!-- 3. Tentang Kami (teks statis, terbaca crawler AI tanpa JavaScript) -->
+    <section class="section container" id="tentang" aria-labelledby="tentang-judul">
+      <div class="section__head">
+        <span class="section__eyebrow">Kenali Kami</span>
+        <h2 class="section__title" id="tentang-judul">Tentang <em>Dapur Manis Lestari</em></h2>
+      </div>
+      <p class="geo-answer">
+        <strong>Dapur Manis Lestari</strong> adalah toko kue dan artisanal bakery di Madiun, Jawa Timur, berdiri sejak 2018.
+        Kami membuat kue ulang tahun, wedding cake, nastar, brownies, dan hampers setiap hari dengan bahan murni pilihan,
+        <strong>100% Halal LPPOM MUI</strong> dan <strong>tanpa pengawet buatan</strong>. Outlet utama kami berada di
+        Jl. Pahlawan No. 42, Kartoharjo, Kota Madiun, buka setiap hari pukul 08.00-21.00 WIB. Pemesanan dilakukan lewat
+        WhatsApp +62 858-7852-1677 atau formulir di halaman Cara Pesan, dengan pengantaran ke Kota Madiun, Jiwan, Caruban,
+        Maospati, hingga perbatasan Magetan.
+      </p>
+    </section>
+
+    <!-- 4. Katalog unggulan (preview) -->
     <section class="section container">
       <div class="section__head">
         <span class="section__eyebrow">Pilihan Rasa</span>
@@ -105,7 +130,63 @@
       <div class="grid grid--products grid--terlaris" id="terlaris-list"></div>
     </section>
 
-    <!-- 4. Testimoni: kolom bergerak vertikal -->
+    <!-- 5. Menu & kisaran harga (tabel statis) -->
+    <section class="section container" id="menu-harga" aria-labelledby="menu-judul">
+      <div class="section__head">
+        <span class="section__eyebrow">Daftar Harga</span>
+        <h2 class="section__title" id="menu-judul">Menu &amp; Kisaran Harga <em>Produk Terlaris</em></h2>
+        <p class="section__desc">Harga dapat berubah mengikuti ukuran, rasa, dan dekorasi. Hubungi kami untuk penawaran pasti.</p>
+      </div>
+      <div class="geo-table-wrap">
+        <table class="geo-table">
+          <caption class="sr-only">Menu dan kisaran harga produk terlaris Dapur Manis Lestari</caption>
+          <thead>
+            <tr><th scope="col">Produk</th><th scope="col">Keterangan</th><th scope="col">Harga</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Chocolate Dream Cake</th><td>Kue ulang tahun, Ø 18 cm</td><td>Rp 165.000</td></tr>
+            <tr><th scope="row">Red Velvet Cream Cheese</th><td>Kue ulang tahun, Ø 18 cm</td><td>Rp 185.000</td></tr>
+            <tr><th scope="row">Wedding Cake 3 Tingkat</th><td>Pre-order H-14, 60 porsi</td><td>Rp 2.200.000</td></tr>
+            <tr><th scope="row">Nastar Premium Wijsman</th><td>Kue kering, toples 500 g</td><td>Rp 125.000</td></tr>
+            <tr><th scope="row">Kastengel Keju Edam</th><td>Kue kering, toples 500 g</td><td>Rp 135.000</td></tr>
+            <tr><th scope="row">Hampers Lebaran Premium</th><td>Box eksklusif, 5 toples kue + lapis legit</td><td>Rp 695.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. FAQ (teks statis) -->
+    <section class="section container" id="faq-beranda" aria-labelledby="faq-judul">
+      <div class="section__head">
+        <span class="section__eyebrow">Tanya Jawab</span>
+        <h2 class="section__title" id="faq-judul">Pertanyaan yang <em>Sering Diajukan</em></h2>
+      </div>
+      <div class="geo-faq">
+        <details>
+          <summary>Apakah Dapur Manis Lestari halal?</summary>
+          <p>Ya. Seluruh produk tersertifikasi Halal LPPOM MUI: tanpa rhum beralkohol, tanpa gelatin non-halal, dan tanpa pengawet buatan.</p>
+        </details>
+        <details>
+          <summary>Di mana lokasi dan jam buka toko di Madiun?</summary>
+          <p>Outlet Utama di Jl. Pahlawan No. 42, Kartoharjo, Kota Madiun, buka setiap hari pukul 08.00-21.00 WIB. Kami juga punya Cabang Taman Asri (Jl. Serayu No. 18, Taman) dan Central Kitchen (Jl. Mastrip Timur No. 88, Klegen) untuk pengambilan pre-order dan wedding cake.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara memesan kue lewat WhatsApp?</summary>
+          <p>Klik tombol Pesan via WhatsApp atau isi formulir di halaman Cara Pesan, lalu kirim konfirmasi ke +62 858-7852-1677 beserta nama, tanggal, dan bukti pembayaran. Admin akan mengonfirmasi slot produksi.</p>
+        </details>
+        <details>
+          <summary>Berapa lama sebelumnya harus pre-order?</summary>
+          <p>Minimal H-3 untuk kue ulang tahun standar. Wedding cake atau hampers di atas 50 box disarankan H-14 hingga H-30. DP minimal 50% untuk mengunci jadwal produksi, pelunasan paling lambat H-1.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa diantar?</summary>
+          <p>Bisa. Kami mengantar ke Kota Madiun, Jiwan, Caruban, Maospati, hingga perbatasan Magetan menggunakan kurir berpendingin.</p>
+        </details>
+      </div>
+      <p><a href="faq.html">Lihat semua pertanyaan →</a></p>
+    </section>
+
+    <!-- 7. Testimoni: kolom bergerak vertikal -->
     <section class="section container" id="testimoni">
       <div class="section__head section__head--row">
         <div>
