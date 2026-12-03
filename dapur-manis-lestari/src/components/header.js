@@ -8,6 +8,7 @@ export const NAV_ITEMS = [
   { key: 'cara-pesan', label: 'Cara Pesan', icon: '📖' },
   { key: 'faq', label: 'FAQ', icon: '❓' },
   { key: 'cabang', label: 'Cabang', icon: '🏪' },
+    { key: 'tentang', label: 'Tentang', icon: 'ℹ️', tanpaNavBawah: true },
 ];
 
 const navLink = (item, active, withIcon) =>
@@ -33,5 +34,5 @@ export function renderHeader(active, bisnis) {
 }
 
 export function renderBottomNav(active) {
-  return NAV_ITEMS.map((i) => navLink(i, active, true)).join('');
+  return NAV_ITEMS.filter((i) => !i.tanpaNavBawah).map((i) => navLink(i, active, true)).join('');
 }
