@@ -495,3 +495,34 @@ a.pill:hover { background: var(--color-pink); }
 .geo-faq details { background: var(--color-cream); border-radius: .9rem; padding: .85rem 1.1rem; box-shadow: 0 2px 10px rgba(130,5,39,.08); }
 .geo-faq summary { cursor: pointer; font-weight: 700; color: var(--color-maroon); }
 .geo-faq p { margin: .6rem 0 0; line-height: 1.6; }
+
+
+.tentang-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 3rem;
+  align-items: start;
+}
+.tentang-teks .geo-answer { max-width: none; }   /* biar teks mengisi kolomnya */
+
+.tentang-gambar { margin: 0; position: sticky; top: 6rem; }
+.tentang-gambar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.tentang-gambar figcaption {
+  margin-top: .6rem;
+  font-size: .85rem;
+  text-align: center;
+  opacity: .8;
+}
+
+@media (max-width: 900px) {
+  .tentang-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tentang-gambar { position: static; order: -1; }  /* di HP, gambar tampil di atas teks */
+}
