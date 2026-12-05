@@ -1,57 +1,35 @@
-/* Memutar file sound.mp3 saat tombol atau tautan diklik. */
-import { ASSETS_URL } from '../utils/paths.js';
-
-const SUMBER = `${ASSETS_URL}audio/sound.mp3`;
-let suara = null;
-let gagal = false;
-let ctx = null;
-
-/** Cadangan: bunyi "pop" pendek bila file rekaman gagal diputar. */
-function pop() {
-  try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(660, t);
-    osc.frequency.exponentialRampToValueAtTime(880, t + 0.06);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 0.13);
-  } catch { /* abaikan */ }
-}
-
-function putarBunyi() {
-  if (gagal) return pop();
-  try {
-    if (!suara) {
-      suara = new Audio(SUMBER);
-      suara.preload = 'auto';
-      suara.volume = 0.8;
-      suara.addEventListener('error', () => { gagal = true; });
-    }
-    suara.currentTime = 0;
-    const main = suara.play();
-    if (main && main.catch) main.catch(() => { gagal = true; pop(); });
-  } catch {
-    gagal = true;
-    pop();
-  }
-}
-
+/* Efek kue kecil muncul dan melayang naik di titik klik. Tanpa suara. */
+const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KUE = ['🧁', '🍰', '🍩', '🍪', '🎂'];
 const TARGET = 'button, a, summary, [role="button"], input[type="submit"], input[type="radio"], input[type="checkbox"]';
+let terakhir = 0;
+
+function munculkanKue(x, y) {
+  const el = document.createElement('span');
+  el.className = 'klik-kue';
+  el.textContent = KUE[Math.floor(Math.random() * KUE.length)];
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  el.style.setProperty('--geser', `${Math.round((Math.random() - 0.5) * 60)}px`);
+  el.setAttribute('aria-hidden', 'true');
+  document.body.append(el);
+  el.addEventListener('animationend', () => el.remove());
+  setTimeout(() => el.remove(), 1200); // jaga-jaga bila animasi tidak selesai
+}
 
 export function initClickSound() {
-  if (window.__clickSoundAktif) return;
-  window.__clickSoundAktif = true;
+  if (window.__klikKueAktif || kurangiGerak) return;
+  window.__klikKueAktif = true;
   document.addEventListener('click', (e) => {
     const el = e.target.closest(TARGET);
     if (!el || el.disabled) return;
-    putarBunyi();
+    const sekarang = Date.now();
+    if (sekarang - terakhir < 120) return; // batasi bila diklik cepat-cepat
+    terakhir = sekarang;
+    // Klik dari keyboard tidak punya koordinat: pakai tengah elemen.
+    const r = el.getBoundingClientRect();
+    const x = e.clientX || r.left + r.width / 2;
+    const y = e.clientY || r.top + r.height / 2;
+    munculkanKue(x, y);
   }, true);
 }
