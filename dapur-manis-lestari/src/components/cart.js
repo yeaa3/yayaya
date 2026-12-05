@@ -217,7 +217,7 @@ export function initCart() {
       <div class="cart__foot">
         <div class="cart__total"><span>Subtotal Produk</span><strong data-cart-total>Rp 0</strong></div>
         <p class="muted cart__note">Ongkir &amp; DP/Lunas dihitung otomatis di formulir pemesanan.</p>
-        <a class="btn btn--wa btn--block" data-cart-checkout href="${PAGES_URL}cara-pesan.html#formulir-pesan">Lanjut ke Formulir Pemesanan</a>
+        <a class="btn btn--wa btn--block" data-cart-checkout href="${PAGES_URL}pemesanan.html">Lanjut ke Formulir Pemesanan</a>
       </div>
     </aside>`;
   document.body.append(root);

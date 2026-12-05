@@ -11,6 +11,7 @@ export const ROUTES = {
   faq: 'faq.html',
   cabang: 'cabang.html',
   tentang:'tentang.html',
+    pemesanan: 'pemesanan.html',
 };
 
 /** URL absolut sebuah halaman, mis. pageUrl('produk', '?q=nastar'). */

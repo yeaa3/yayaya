@@ -3,7 +3,7 @@ import { loadData } from '../utils/data.js';
 import { escapeHTML, formatNomorRekening, formatRupiah } from '../utils/format.js';
 import { JARAK_DASAR_KM, MAX_RADIUS_KM, TARIF_DASAR, TARIF_PER_KM, hitungOngkir } from '../utils/lokasi.js';
 import { waLink } from '../utils/whatsapp.js';
-import { renderOrderSection, hitungTagihan } from '../components/order-form.js';
+import { hitungTagihan } from '../components/order-form.js';
 import { showToast } from '../components/toast.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -99,7 +99,7 @@ async function init() {
   isiDataBisnis(bisnis);
   isiDataPengiriman();
   renderPembayaran($('#pembayaran-section'), bisnis);
-  renderOrderSection($('#order-section'), katalog.produk, bisnis.pembayaran, katalog.kategori, cabang);
+  
 }
 
 init().catch((err) => console.error(err));
