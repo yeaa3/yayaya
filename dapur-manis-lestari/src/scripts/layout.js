@@ -4,6 +4,7 @@ import { setNomorWA, waLink } from '../utils/whatsapp.js';
 import { renderHeader, renderBottomNav } from '../components/header.js';
 import { renderFooter } from '../components/footer.js';
 import { initCart } from '../components/cart.js';
+import { initClickSound } from '../components/click-sound.js';
 
 export async function initLayout(activeKey) {
   // Data cabang hanya tambahan untuk footer; bila gagal dimuat, footer tetap tampil tanpa bagian itu.
@@ -22,5 +23,6 @@ export async function initLayout(activeKey) {
   });
 
   initCart();
+    initClickSound();
   return bisnis;
 }
